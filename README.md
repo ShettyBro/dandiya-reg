@@ -523,7 +523,8 @@ Local deployment, Railway production setup, security guidelines, test plan, fail
 
 ## License
 
-All Rights Reserved. See [LICENSE](./LICENSE). No permission is granted to copy, modify, or redistribute this codebase without written authorization from the author.
+Copyright (c) 2026 Sudeep J Shivashettar. **All Rights Reserved.**  
+This repository is proprietary and not open source. No permission is granted to copy, modify, distribute, or use any part of this code without explicit written authorization.
 
 ---
 
