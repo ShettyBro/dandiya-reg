@@ -1,8 +1,20 @@
 # Dandiya Night 2026
 
-A web-based event registration and management platform for Dandiya Night 2026. The system brings participant registration, identity and payment verification, digital entry passes, and QR-based attendance management into one application.
+A web-based event registration and management platform for Dandiya Night 2026 (Sahitya Club, Acharya Institute of Technology). The system brings participant registration, identity and payment verification, digital entry passes, and QR-based attendance management into one application.
 
-**Repository:** https://github.com/ShettyBro/dandiya-reg
+**Live Site:** https://dandiya.acharyahabba.com/  
+**Repository:** https://github.com/ShettyBro/dandiya-reg  
+**Production Metrics:** 3,000+ registrations · ₹4.53 lakh+ in verified payments
+
+---
+
+## Screenshots
+
+| | |
+|---|---|
+| ![Dandiya Night Screenshot 1](screenshots/1.png) | ![Dandiya Night Screenshot 2](screenshots/2.png) |
+| ![Dandiya Night Screenshot 3](screenshots/3.png) | ![Dandiya Night Screenshot 4](screenshots/4.png) |
+| ![Dandiya Night Screenshot 5](screenshots/5.png) | ![Dandiya Night Screenshot 6](screenshots/6.png) |
 
 ---
 
@@ -21,7 +33,7 @@ A web-based event registration and management platform for Dandiya Night 2026. T
 - [Deployment overview](#deployment-overview)
 - [Configuration](#configuration)
 - [Security](#security)
-- [Documentation plan](#documentation-plan)
+- [Documentation](#documentation)
 - [License](#license)
 
 ---
@@ -503,41 +515,15 @@ For production deployments:
 
 ---
 
-## Documentation plan
+## Documentation
 
-The following documentation set is recommended for the repository. Add each document when its contents have been verified against the current source code and deployment configuration.
-
-| Document | Scope |
-|---|---|
-| `docs/ARCHITECTURE.md` | System components, boundaries, integrations, and data flows |
-| `docs/INSTALLATION.md` | Prerequisites and local development setup |
-| `docs/CONFIGURATION.md` | Complete environment-variable reference |
-| `docs/DATABASE.md` | Tables, relationships, constraints, and migrations |
-| `docs/API.md` | Actual routes, methods, authentication, validation, and response formats |
-| `docs/SECURITY.md` | Authentication, authorization, storage, secrets, and operational security |
-| `docs/TESTING.md` | Test commands, test configuration, and external dependencies |
-| `docs/DEPLOYMENT.md` | Vercel, Docker, host, Caddy, and Cloudflare Tunnel deployment |
-| `docs/OPERATIONS.md` | Health checks, logs, backups, recovery, and troubleshooting |
-
-Role-based user guides can be maintained separately:
-
-```text
-docs/guides/
-├── PARTICIPANT_GUIDE.md
-├── ADMIN_GUIDE.md
-├── FINANCE_GUIDE.md
-├── IDENTITY_VERIFICATION_GUIDE.md
-├── VOLUNTEER_GUIDE.md
-└── HELP_DESK_GUIDE.md
-```
-
-Documentation should describe the behavior of the current application. API routes, database fields, environment variables, and deployment commands should be checked against their source definitions before being documented.
+Local deployment, Railway production setup, security guidelines, test plan, failover runbook, and the SRS specification are documented alongside the codebase (`DEPLOYMENT_LOCAL.md`, `DEPLOYMENT_RAILWAY.md`, `SECURITY.md`, `TEST_PLAN.md`, `FAILOVER_RUNBOOK.md`).
 
 ---
 
 ## License
 
-A license has not been specified in this README. Until a license is added to the repository, no additional permissions to use, modify, or redistribute the project should be assumed.
+All Rights Reserved. See [LICENSE](./LICENSE). No permission is granted to copy, modify, or redistribute this codebase without written authorization from the author.
 
 ---
 
