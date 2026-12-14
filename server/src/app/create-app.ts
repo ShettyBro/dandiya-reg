@@ -48,10 +48,25 @@ export function createApp(env: Env, prisma: PrismaClient): Express {
       stream: pino.multistream([{ stream: process.stdout }, { stream: logRingBufferStream }])
     })
   );
-  app.use(helmet());
-  const allowedOrigins = env.CORS_ORIGINS.split(",")
-    .map((origin) => origin.trim())
-    .filter((origin) => origin.length > 0);
+  app.use(
+    helmet({
+      // The frontend (Vercel / custom domain) loads QR images and downloadable assets from this API origin.
+      crossOriginResourcePolicy: { policy: "cross-origin" }
+    })
+  );
+  const normalizeOrigin = (value: string): string =>
+    value
+      .trim()
+      .replace(/^["']|["']$/g, "")
+      .replace(/\/+$/, "");
+
+  const allowedOrigins = Array.from(
+    new Set(
+      [env.FRONTEND_ORIGIN, ...env.CORS_ORIGINS.split(",")]
+        .map(normalizeOrigin)
+        .filter((origin) => origin.length > 0)
+    )
+  );
   const allowedOriginMatchers = allowedOrigins.map((origin) =>
     origin.includes("*")
       ? new RegExp(`^${origin.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*")}$`)
@@ -64,12 +79,16 @@ export function createApp(env: Env, prisma: PrismaClient): Express {
           callback(null, true);
           return;
         }
+        const normalizedRequestOrigin = normalizeOrigin(origin);
         const allowed = allowedOriginMatchers.some((matcher) =>
-          typeof matcher === "string" ? matcher === origin : matcher.test(origin)
+          typeof matcher === "string"
+            ? matcher === normalizedRequestOrigin
+            : matcher.test(normalizedRequestOrigin)
         );
         callback(null, allowed);
       },
-      credentials: true
+      credentials: true,
+      optionsSuccessStatus: 204
     })
   );
   app.use(express.json({ limit: "1mb" }));
